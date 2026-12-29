@@ -298,7 +298,7 @@ def async_eval_next_state(
     # debug.print("Update index: {}", update_index)
     # debug.print("Prev state: {}", prev_state)
     # Compute the state update only for the selected index
-    new_value = jnp.dot(prev_state, topo_adj[update_index])  # Only update one row
+    new_value = jnp.dot(prev_state, topo_adj[:, update_index])  # Incoming edges for target node
     # debug.print("New value0: {}", new_value)
     # Apply replacement values based on conditions
     new_value = jnp.where(
